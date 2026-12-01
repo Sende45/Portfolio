@@ -1,7 +1,8 @@
 import axios from 'axios';
 
-// En local, on utilise le port de ton backend
-const API_URL = 'http://localhost:5000/api/projects';
+// En production : adresse du backend Vercel. En local : localhost.
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = `${BASE_URL}/api/projects`;
 
 export const getProjects = async () => {
     try {
