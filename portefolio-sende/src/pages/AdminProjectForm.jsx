@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
-const API = import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app';
+const API = (import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app').replace(/\/+$/, '');
+
+const CATEGORIES = [
+  'Web', 'SaaS', 'Mobile', 'E-commerce', 'Marketplace', 'Institutionnel',
+  'Vitrine', 'Événementiel', 'Immobilier', 'Fintech', 'Beauté', 'Autre',
+];
 
 const emptyForm = {
   title: '', description: '', techStack: '', demoUrl: '', repoUrl: '',
@@ -115,9 +120,9 @@ const AdminProjectForm = () => {
 
         <select name="category" value={form.category} onChange={handleChange}
           className="w-full bg-zinc-900 border border-zinc-800 px-4 py-3 rounded-lg">
-          <option value="Web">Web</option>
-          <option value="SaaS">SaaS</option>
-          <option value="Mobile">Mobile</option>
+          {CATEGORIES.map((c) => (
+            <option key={c} value={c}>{c}</option>
+          ))}
         </select>
 
         <label className="flex items-center gap-3">

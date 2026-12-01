@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
-const API = import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app';
+const API = (import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app').replace(/\/+$/, '');
 
 const AdminDashboard = () => {
   const [projects, setProjects] = useState([]);
@@ -11,19 +11,29 @@ const AdminDashboard = () => {
   const token = localStorage.getItem('adminToken');
 
   const fetchProjects = async () => {
-    const { data } = await axios.get(`${API}/api/projects`);
-    setProjects(data);
-    setLoading(false);
+    try {
+      const { data } = await axios.get(`${API}/api/projects`);
+      setProjects(data);
+    } catch (error) {
+      console.error('Erreur chargement projets', error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => { fetchProjects(); }, []);
 
   const handleDelete = async (id) => {
     if (!confirm('Supprimer ce projet ?')) return;
-    await axios.delete(`${API}/api/projects/${id}`, {
-      headers: { 'x-admin-token': token },
-    });
-    fetchProjects();
+    try {
+      await axios.delete(`${API}/api/projects/${id}`, {
+        headers: { 'x-admin-token': token },
+      });
+      fetchProjects();
+    } catch (error) {
+      alert('Erreur lors de la suppression');
+      console.error(error);
+    }
   };
 
   const logout = () => {

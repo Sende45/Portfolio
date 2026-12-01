@@ -10,9 +10,8 @@ const ProjectDetail = () => {
   const [loading, setLoading] = useState(true);
 
   // URL de ton backend
-  const API_BASE_URL = window.location.hostname === 'localhost' 
-    ? 'http://localhost:5000' 
-    : 'https://portfolio-sdis.vercel.app';
+    // URL de ton backend
+  const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app').replace(/\/+$/, '');
 
   useEffect(() => {
     const fetchProject = async () => {

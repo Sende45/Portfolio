@@ -9,9 +9,8 @@ const Projects = () => {
   const [loading, setLoading] = useState(true);
 
   // --- CONFIGURATION API DYNAMIQUE ---
-  const API_BASE_URL = window.location.hostname === 'localhost' 
-    ? 'http://localhost:5000' 
-    : 'https://portfolio-sdis.vercel.app';
+   // --- CONFIGURATION API ---
+  const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app').replace(/\/+$/, '');
 
   useEffect(() => {
     const fetchProjects = async () => {
