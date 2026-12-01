@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
-const API = import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app';
+const API = (import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app').replace(/\/+$/, '');
 
 const AdminLogin = () => {
   const [password, setPassword] = useState('');
