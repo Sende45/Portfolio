@@ -38,7 +38,7 @@ const Downloads = () => {
             whileHover={{ y: -8, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             href={files.cv} 
-            download="CV_Ben_Fahad_Sende.pdf" 
+            download="CVSENDE.pdf" 
             className="group relative flex flex-col gap-6 p-8 bg-zinc-900 dark:bg-white text-white dark:text-black rounded-[2.5rem] transition-all shadow-2xl shadow-blue-500/20 overflow-hidden min-w-[240px] cursor-pointer"
           >
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/20 blur-3xl group-hover:bg-blue-600/40 transition-colors" />
