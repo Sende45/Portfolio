@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
-const API = (import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app').replace(/\/+$/, '');
+const API = 'https://portfolio-sdis.vercel.app';
 
 const CATEGORIES = [
   'Web', 'SaaS', 'Mobile', 'E-commerce', 'Marketplace', 'Institutionnel',
@@ -56,7 +56,7 @@ const AdminProjectForm = () => {
       fd.append('timestamp', sign.timestamp);
       fd.append('signature', sign.signature);
       fd.append('folder', sign.folder);
-      fd.append('upload_preset', sign.uploadPreset);
+      if (sign.uploadPreset) fd.append('upload_preset', sign.uploadPreset);
 
       const { data: upload } = await axios.post(
         `https://api.cloudinary.com/v1_1/${sign.cloudName}/image/upload`,
@@ -69,7 +69,8 @@ const AdminProjectForm = () => {
         imagePublicId: upload.public_id,
       }));
     } catch (err) {
-      alert("Erreur lors de l'upload");
+      const detail = err.response?.data?.message || err.response?.data?.error?.message || err.message;
+      alert(`Erreur lors de l'upload : ${detail}`);
       console.error(err);
     } finally {
       setUploading(false);

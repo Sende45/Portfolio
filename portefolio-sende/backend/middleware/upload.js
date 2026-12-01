@@ -10,11 +10,25 @@ cloudinary.config({
 // Génère une signature pour un upload direct depuis le front
 exports.getUploadSignature = (req, res) => {
   try {
+    // Vérifie que les variables obligatoires existent (affiche seulement les noms manquants)
+    const required = ['CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET'];
+    const missing = required.filter((name) => !process.env[name]);
+    if (missing.length > 0) {
+      return res.status(500).json({
+        message: `Variables manquantes sur le serveur : ${missing.join(', ')}`,
+      });
+    }
+
     const timestamp = Math.round(Date.now() / 1000);
     const folder = 'portfolio';
+    const uploadPreset = process.env.CLOUDINARY_UPLOAD_PRESET;
+
+    // Le preset est optionnel : il n'est signé que s'il existe
+    const paramsToSign = { timestamp, folder };
+    if (uploadPreset) paramsToSign.upload_preset = uploadPreset;
 
     const signature = cloudinary.utils.api_sign_request(
-      { timestamp, folder, upload_preset: process.env.CLOUDINARY_UPLOAD_PRESET },
+      paramsToSign,
       process.env.CLOUDINARY_API_SECRET
     );
 
@@ -24,7 +38,7 @@ exports.getUploadSignature = (req, res) => {
       folder,
       cloudName: process.env.CLOUDINARY_CLOUD_NAME,
       apiKey: process.env.CLOUDINARY_API_KEY,
-      uploadPreset: process.env.CLOUDINARY_UPLOAD_PRESET,
+      uploadPreset: uploadPreset || null,
     });
   } catch (err) {
     res.status(500).json({ message: 'Erreur signature Cloudinary' });
