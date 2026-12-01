@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
-const API = import.meta.env.VITE_API_URL || 'https://portfolio-backend-evbb.onrender.com';
+const API = import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app';
 
 const emptyForm = {
   title: '', description: '', techStack: '', demoUrl: '', repoUrl: '',

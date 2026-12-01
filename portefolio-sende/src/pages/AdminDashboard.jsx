@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
-const API = import.meta.env.VITE_API_URL || 'https://portfolio-backend-evbb.onrender.com';
+const API = import.meta.env.VITE_API_URL || 'https://portfolio-sdis.vercel.app';
 
 const AdminDashboard = () => {
   const [projects, setProjects] = useState([]);

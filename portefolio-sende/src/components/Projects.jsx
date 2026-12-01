@@ -11,7 +11,7 @@ const Projects = () => {
   // --- CONFIGURATION API DYNAMIQUE ---
   const API_BASE_URL = window.location.hostname === 'localhost' 
     ? 'http://localhost:5000' 
-    : 'https://portfolio-backend-evbb.onrender.com';
+    : 'https://portfolio-sdis.vercel.app';
 
   useEffect(() => {
     const fetchProjects = async () => {
